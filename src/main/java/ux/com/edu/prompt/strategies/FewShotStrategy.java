@@ -1,5 +1,6 @@
 package ux.com.edu.prompt.strategies;
 
+import ux.com.edu.prompt.core.Ejemplo;
 import ux.com.edu.prompt.core.PromptBuilder;
 
 public class FewShotStrategy implements PromptStrategy {
@@ -24,13 +25,18 @@ public class FewShotStrategy implements PromptStrategy {
     }
 
     /**
-     * Crear un metodo privado que concatene los ejemplos que envie el usuario en el prompt
+     * Crear un metodo privado que concatene los ejemplos que envie el usuario en el prompt.
+     * Cada {@link Ejemplo} aporta un par entrada-salida real, permitiendo al modelo
+     * aprender el patrón de respuesta esperado (few-shot learning).
      */
     public String construyeEjemplos(PromptBuilder promptBuilder) {
 
         StringBuilder sc = new StringBuilder();
-        for (String ex : promptBuilder.getEjemplos()) {
-            sc.append("<ejemplo>\nEntrada: ").append(ex).append("\nSalida: ").append(ex).append("\n</ejemplo>\n");
+        for (Ejemplo ex : promptBuilder.getEjemplos()) {
+            sc.append("<ejemplo>\n")
+              .append("Entrada: ").append(ex.getEntrada()).append("\n")
+              .append("Salida: ").append(ex.getSalida()).append("\n")
+              .append("</ejemplo>\n");
         }
         return sc.toString();
     }
